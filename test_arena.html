@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<script src="js/core/Manifest.js"></script><script src="js/core/Preload.js" data-mode="2d"></script><title>Vhargoth â€” Demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05000f"><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vhargoth"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/title.css"></head>
+<body><div id="wrap">
+<canvas id="game" width="960" height="540"></canvas>
+<div id="title">
+  <canvas id="titleBg"></canvas><p id="gatePrompt">Premi un tasto per iniziare</p>
+  <h1>VHARGOTH</h1>
+  <p class="sub">Cronache dell'Anima Spezzata</p>
+  <div class="menuBtns">
+    <button id="btnCont" hidden>Continua</button>
+    <button id="btnCreate">Crea Partita</button>
+    <button id="btnLoad" disabled>Carica Partita</button>
+    <button id="install" hidden>Installa app</button>
+  </div>
+</div>
+<div id="loader" hidden><h1>Carica Partita</h1><p class="lsub">Scegli il personaggio con cui riprendere il viaggio</p><div id="slots"></div><div class="row"><button id="backLoad">â† Indietro</button></div></div>
+<div id="creator" hidden><h1>Crea il tuo Eroe</h1><p>Personalizza l'aspetto prima di partire</p>
+<div class="row"><canvas id="prev" width="96" height="96"></canvas>
+<div class="col"><label>Aspetto <select id="skin"><option value="vegliante">Il Vegliante</option><option value="edran">Edran</option><option value="custom">Personalizzato (colori)</option></select></label>
+<label>Nome <input id="name" maxlength="14" value="Eroe"></label>
+<label>Abito <input type="color" id="body" value="#3a6ea5"></label>
+<label>Capelli <input type="color" id="hair" value="#8b4513"></label></div></div>
+<div class="row"><button id="backTitle">â† Indietro</button><button id="go">Inizia Avventura</button></div>
+</div>
+</div>
+<div id="touch">
+<div id="stick"><div id="knob"></div></div>
+<button class="b" id="bAtk" data-key="Space">âš”</button><button class="b" id="bBolt" data-key="KeyK">âœ¦</button>
+<button class="b" id="bNova" data-key="KeyQ">â—Ž</button><button class="b" id="bHeal" data-key="KeyF" hidden>ðŸ§ª</button>
+<button class="b" id="bDash" data-key="ShiftLeft">â‡¢</button><button class="b" id="bUse" data-key="KeyE">E</button>
+<button class="b" id="bMap" data-key="KeyN">ðŸ—º</button><button class="b" id="bInv" data-key="KeyI">I</button>
+</div>
+<div id="ver"></div>
+<div id="boot" role="status" aria-live="polite"><div class="bar"><i></i></div><span>Caricamento risorseâ€¦</span></div>
+<div id="loadGate" hidden><p>Caricamento delle risorseâ€¦</p><div class="bar"><i></i></div><span class="pct">0%</span><button id="loadSkip" type="button" hidden>Avvia comunque</button></div>
+<div id="rotate">Ruota il telefono in orizzontale â†»</div>
+<script src="js/core/Version.js"></script><script src="js/core/Utils.js"></script><script src="js/core/TitleFX.js"></script><script src="js/core/TitleBG.js"></script><script src="js/core/Collide.js"></script><script src="js/core/Input.js"></script><script src="js/core/Touch.js"></script><script src="js/core/DeviceHelp.js"></script>
+<script src="js/core/AudioFX.js"></script><script src="js/core/Canopy.js"></script><script src="js/core/EnvFX.js"></script><script src="js/core/Assets.js"></script><script src="js/core/Renderer2D.js"></script><script src="js/core/AsciiFX.js"></script>
+<script src="js/systems/Soul.js"></script><script src="js/systems/Upgrades.js"></script><script src="js/systems/Save.js"></script>
+<script src="js/data/lore.js"></script><script src="js/data/world.js"></script><script src="js/data/palazzo.js"></script><script src="js/data/zoneLoader.js"></script><script src="js/data/zones.js"></script><script src="js/data/items.js"></script>
+<script src="js/entities/Entity.js"></script><script src="js/entities/Projectile.js"></script><script src="js/entities/Player.js"></script>
+<script src="js/entities/bosses/Boss.js"></script><script src="js/entities/bosses/Bosses.js"></script>
+<script src="js/scenes/ArenaScene.js"></script><script src="js/scenes/CutsceneScene.js"></script>
+<script src="js/scenes/WorldScene.js"></script><script src="js/entities/Foes.js"></script><script src="js/scenes/MenuScenes.js"></script><script src="js/core/Editor.js"></script>
+<script src="js/core/Game.js"></script><script src="js/core/Settings.js"></script><script src="js/main.js"></script>
+<div id="log" style="position:fixed;left:4px;top:4px;z-index:9999;background:rgba(0,0,0,.85);color:#0f0;font:12px monospace;white-space:pre;padding:6px;max-width:60vw"></div><script>
+(function(){
+  const L = document.getElementById('log');
+  const lines = [];
+  window.__errors = [];
+  window.addEventListener('error', e => { window.__errors.push('JS: ' + (e.message || e.error)); });
+  function log(s){ lines.push(s); L.textContent = lines.join('\n'); }
+  function wait(ms){ return new Promise(r => setTimeout(r, ms)); }
+  function waitFor(fn, timeout, label){
+    return new Promise((res, rej) => {
+      const t0 = Date.now();
+      const iv = setInterval(() => {
+        let v = false;
+        try { v = fn(); } catch(e) { v = false; }
+        if (v) { clearInterval(iv); res(v); }
+        else if (Date.now() - t0 > timeout) { clearInterval(iv); rej(new Error('timeout: ' + label)); }
+      }, 100);
+    });
+  }
+  (async () => {
+    try {
+      await waitFor(() => window.game && typeof window.game.start === 'function', 30000, 'window.game.start');
+      window.game.start({ name: 'TestArena', body: '#3a6ea5', hair: '#8b4513', skin: 'vegliante' });
+      await waitFor(() => window.game.player, 10000, 'game.player');
+      log('1. Gioco avviato: player presente a (' + Math.round(window.game.player.x) + ',' + Math.round(window.game.player.y) + ')');
+
+      const g = window.game;
+      const p = g.player;
+      p.hp = 99999; p.maxHp = 99999;
+
+      // Entrata diretta nell'arena (stesso spawn usato dall'exit di stanza_pre_regina_rose)
+      g.setScene(new WorldScene(g, 'arena_boss_regina_rose', 960, 1017));
+      // Loop RAF fermato: il driver chiama sc.update(1/60) in modo sincrono/deterministico.
+      // In headless il virtual-time fa scadere i timer prima che girino abbastanza frame RAF.
+      g.paused = true;
+      // Render disabilitato in headless: Game.loop disegna comunque a ogni RAF anche da paused,
+      // e il draw ASCII brucia il budget di tempo virtuale prima che il test sincrono finisca.
+      if (g.scene) g.scene.draw = function(){};
+      if (window.Settings) window.Settings.renderDue = function(){ return false; };
+      await wait(300);
+      const sc = g.scene;
+      log('2. Scena: ' + sc.constructor.name + ' zone=' + (sc.zoneId || '?') + ' fight=' + !!(sc.Z.col && sc.Z.col.fight) + ' bossAlive=' + !!sc.bossAliveHere);
+      log('   player in arena a (' + Math.round(p.x) + ',' + Math.round(p.y) + ')');
+
+      // Movimento con input reale: dispatch keydown/keyup verso il target piu' vicino.
+      // Il crossing della soglia (WorldScene.update:749) e' calcolato frame-su-frame dentro
+      // updateBase, quindi solo input veri possono innescarlo: assegnare p.x/p.y lo elude.
+      const keyEvent = (type, code) => new KeyboardEvent(type, { code: code, key: code, bubbles: true, cancelable: true });
+      const held = new Set();
+      function setHeld(code, on){
+        if (on && !held.has(code)) { held.add(code); window.dispatchEvent(keyEvent('keydown', code)); }
+        if (!on && held.has(code)) { held.delete(code); window.dispatchEvent(keyEvent('keyup', code)); }
+      }
+      function releaseAllKeys(){ for (const c of Array.from(held)) setHeld(c, false); }
+      // Guida sincrona: ad ogni frame imposta i tasti reali verso il target, poi chiama
+      // sc.update(1/60). Niente timer: la soglia viene attraversata dentro updateBase,
+      // esattamente come nel gioco vero (snapshot riga 733 -> movimento -> check riga 749).
+      // Async con pacing: un await ogni 30 frame lascia respirare il renderer headless.
+      async function driveToward(tx, ty, maxFrames, stopWhen){
+        let stuck = 0, lp = { x: p.x, y: p.y }, reached = false, stopped = false;
+        for (let f = 0; f < maxFrames; f++) {
+          if (f % 30 === 29) await wait(0);
+          const dx = tx - p.x, dy = ty - p.y;
+          reached = Math.hypot(dx, dy) < 14;
+          try { stopped = stopWhen ? !!stopWhen() : false; } catch(e) {}
+          if (reached || stopped) break;
+          setHeld('ArrowRight', dx > 24);
+          setHeld('ArrowLeft', dx < -24);
+          setHeld('ArrowUp', dy < -24);
+          setHeld('ArrowDown', dy > 24);
+          sc.update(1 / 60);
+          if (Math.hypot(p.x - lp.x, p.y - lp.y) < 0.5) {
+            if (++stuck > 90) break;
+          } else stuck = 0;
+          lp = { x: p.x, y: p.y };
+        }
+        releaseAllKeys();
+        return { reached: reached, stopped: stopped, stuck: stuck > 90, x: p.x, y: p.y, dist: Math.hypot(tx - p.x, ty - p.y) };
+      }
+      async function stepFrames(n){ for (let i = 0; i < n; i++) { if (i % 30 === 29) await wait(0); sc.update(1 / 60); } }
+      let r = await driveToward(960, 533, 60 * 12);
+      log('3a. Giocatore ingresso->centro (input reale): ' + (r.reached ? 'OK' : ('BLOCCATO a dist=' + Math.round(r.dist) + 'px' + (r.stuck ? ' (muro)' : ''))) + ' fight=' + !!sc.fightStarted + ' fine=(' + Math.round(r.x) + ',' + Math.round(r.y) + ')');
+      r = await driveToward(400, 533, 60 * 12);
+      log('3b. Giocatore centro->sinistra (input reale): ' + (r.reached ? 'OK' : ('BLOCCATO a dist=' + Math.round(r.dist) + 'px' + (r.stuck ? ' (muro)' : ''))) + ' fine=(' + Math.round(r.x) + ',' + Math.round(r.y) + ')');
+      r = await driveToward(1520, 533, 60 * 12);
+      log('3c. Giocatore sinistra->destra (input reale): ' + (r.reached ? 'OK' : ('BLOCCATO a dist=' + Math.round(r.dist) + 'px' + (r.stuck ? ' (muro)' : ''))) + ' fine=(' + Math.round(r.x) + ',' + Math.round(r.y) + ')');
+
+      // Test B: riparte dall'ingresso e sale: il crossing deve partire entro i frame sincroni
+      if (!sc.fightStarted) {
+        p.x = 960; p.y = 1017; releaseAllKeys(); await stepFrames(10);
+        const rr = await driveToward(960, 533, 60 * 12, () => sc.fightStarted && sc.boss);
+        log('4. Salita da ingresso: attraversata=' + !!rr.stopped + ' player=(' + Math.round(p.x) + ',' + Math.round(p.y) + ')');
+      } else {
+        log('4. Fight gia\' avviato dal movimento reale in 3a (attraversamento soglia confermato)');
+      }
+      if (sc.fightStarted && sc.boss) {
+        log('4. Fight avviato all\'attraversamento della soglia: boss=' + sc.boss.constructor.name + ' spawn=(' + Math.round(sc.boss.x) + ',' + Math.round(sc.boss.y) + ') r=' + sc.boss.r);
+      } else {
+        releaseAllKeys();
+        log('4. FIGHT NON AVVIATO con input reale (player a ' + Math.round(p.x) + ',' + Math.round(p.y) + ')');
+      }
+
+      // Test C: il boss si muove (IA vera) e resta dentro l'outer; poi carica forzata contro poly/outer
+      if (sc.boss) {
+        // Lascia finire l'intro (bossIntro ~3.3s = 198 frame), poi 6s di IA vera a frame sincroni.
+        await stepFrames(240);
+        let escaped = 0, samples = 0, maxStep = 0, last = { x: sc.boss.x, y: sc.boss.y };
+        for (let f = 0; f < 60 * 6; f++) {
+          if (f % 30 === 29) await wait(0);
+          sc.update(1 / 60);
+          if (f % 6 === 0) {
+            samples++;
+            const step = Math.hypot(sc.boss.x - last.x, sc.boss.y - last.y);
+            if (step > maxStep) maxStep = step;
+            last = { x: sc.boss.x, y: sc.boss.y };
+            if (!Collide.nearest(sc.boss.x, sc.boss.y, sc.Z.col.outer).inside) escaped++;
+          }
+        }
+        log('5. Boss libero 6s: campioni=' + samples + ' fuoriOuter=' + escaped + ' passoMax/100ms=' + Math.round(maxStep) + 'px pos=(' + Math.round(sc.boss.x) + ',' + Math.round(sc.boss.y) + ') hp=' + Math.round(sc.boss.hp));
+
+        // Cariche reali via Boss.update: piazza il player nella direzione voluta cosi'
+        // la vera m_charge mira li' (aim), poi esegui 28 update(dt=1/60) della durata carica.
+        // Deve fermarsi su poly/outer, mai uscirne. Non muove mano il boss: prova il patch.
+        const b = sc.boss;
+        const origCo = b.co;
+        b.co = (function*(){ while (true) { yield 1; } })();
+        let badCharge = 0;
+        for (const deg of [0, 45, 90, 135, 180, 225, 270, 315]) {
+          b.x = 960; b.y = 533; b.vx = 0; b.vy = 0; b.wait = 99;
+          const a = deg * Math.PI / 180;
+          p.x = 960 + Math.cos(a) * 220; p.y = 533 + Math.sin(a) * 220;
+          const pq = sc.collide(p.x, p.y, Math.min(p.r || 11, 11));
+          p.x = pq[0]; p.y = pq[1];
+          // Esegui la vera coroutine di carica in manuale: stessa fisica di m_charge.
+          const gen = b.m_charge();
+          let step = gen.next();
+          for (let i = 0; i < 40 && !step.done; i++) {
+            for (let j = 0; j < 36 && !step.done; j++) b.update(1 / 60, sc);
+            step = gen.next();
+          }
+          const inside = Collide.nearest(b.x, b.y, sc.Z.col.outer).inside;
+          const moved = Math.hypot(b.x - 960, b.y - 533);
+          if (!inside) badCharge++;
+          log('6. Carica reale ' + deg + 'deg (aim player): fine=(' + Math.round(b.x) + ',' + Math.round(b.y) + ') dist=' + Math.round(moved) + 'px ' + (inside ? 'dentro' : 'FUORI'));
+        }
+        b.co = origCo;
+        log('6. Cariche reali fuori arena: ' + badCharge + '/8');
+      } else {
+        log('5. Boss assente: test IA/cariche saltati');
+      }
+
+      log('ERRORI JS: ' + (window.__errors.length ? window.__errors.join(' | ') : 'nessuno'));
+      log('TEST_COMPLETO');
+    } catch(e) {
+      log('ERRORE TEST: ' + e.message);
+      log('stack: ' + (e.stack || '').split('\n').slice(0, 3).join(' / '));
+    }
+  })();
+})();
+</script></body></html>
+

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="it" style="--vh-ui-scale: 1; --vh-game-max-width: 100vw;"><head><meta charset="utf-8">
+<script src="js/core/Manifest.js"></script><script src="js/core/Preload.js" data-mode="2d"></script><title>Vhargoth — Demo v0.5.11</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05000f"><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vhargoth"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/title.css"><style>
+  #vhSvg{position:absolute;width:0;height:0;overflow:hidden}
+  body[data-theme="bn"] #wrap{filter:grayscale(1) contrast(1.14) brightness(1.03)}
+  body[data-theme="viola"] #wrap{filter:url(#vh-viola)}
+  body[data-theme="rosso"] #wrap{filter:url(#vh-rosso)}
+  #vhGear{position:fixed;left:10px;bottom:10px;z-index:30;width:34px;height:34px;border-radius:50%;border:1px solid rgba(220,200,255,.45);background:rgba(20,10,40,.55);color:#e6dcff;font:18px/1 sans-serif;cursor:pointer;opacity:.55;transition:opacity .2s,transform .3s;padding:0}
+  #vhGear:hover,#vhGear:focus-visible{opacity:1;transform:rotate(60deg);outline:0}
+  body.touch #vhGear{left:auto;bottom:auto;top:2vmin;right:20vmin;width:clamp(40px,9vmin,52px);height:clamp(40px,9vmin,52px)}
+  #vhSet{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(2,0,8,.72);backdrop-filter:blur(3px);font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;color:#d9d2e6}
+  #vhSet[hidden]{display:none}
+  #vhSet .card{width:min(680px,84vw);max-height:78vh;display:flex;flex-direction:column;background:linear-gradient(160deg,#150a26,#07030f);border:1px solid rgba(191,174,142,.35);box-shadow:0 0 40px rgba(110,60,200,.35)}
+  #vhSet header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(191,174,142,.22)}
+  #vhSet h2{margin:0;font-weight:400;font-size:22px;letter-spacing:.28em;text-transform:uppercase;color:#ece4d1}
+  #vhSet .x{background:none;border:0;color:#b9b2a3;font-size:22px;cursor:pointer;padding:2px 8px}#vhSet .x:hover{color:#fff}
+  #vhSet .body{display:flex;min-height:0;flex:1}
+  #vhSet nav{flex:0 0 130px;border-right:1px solid rgba(191,174,142,.18);padding:12px 0}
+  #vhSet nav button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:#9b94a6;font:inherit;letter-spacing:.2em;text-transform:uppercase;font-size:13px;padding:10px 16px;cursor:pointer}
+  #vhSet nav button.on{color:#ffd9a0;border-left-color:#ffd9a0;background:linear-gradient(90deg,rgba(255,214,150,.12),transparent)}
+  #vhSet .pane{flex:1;padding:16px 20px;overflow:auto}
+  #vhSet h3{margin:0 0 4px;font-weight:400;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#bfae8e}
+  #vhSet .hint{margin:0 0 14px;font-size:12.5px;line-height:1.45;color:#8d8678}
+  #vhSet .opt{display:flex;align-items:center;gap:14px;padding:10px 12px;margin-bottom:8px;border:1px solid rgba(191,174,142,.2);background:rgba(22,10,38,.55);cursor:pointer;transition:border-color .2s,background .2s}
+  #vhSet .opt:hover,#vhSet .opt:focus-visible{border-color:rgba(255,214,150,.5);outline:0}
+  #vhSet .controller-selected{outline:2px solid #ffd54f!important;outline-offset:2px;box-shadow:0 0 14px rgba(255,213,79,.45)!important}
+  #vhSet .opt.on{border-color:rgba(255,214,150,.75);background:rgba(44,20,72,.65)}
+  #vhSet .sw{flex:0 0 96px;height:34px;border:1px solid rgba(255,255,255,.3)}
+  #vhSet .t{flex:1;min-width:0}#vhSet .t b{display:block;font-weight:400;font-size:16px;letter-spacing:.12em;color:#ece4d1}
+  #vhSet .t em{display:block;font-style:normal;font-size:12px;color:#9b94a6;margin-top:2px;line-height:1.35}
+  #vhSet .tg{flex:0 0 44px;height:24px;border-radius:12px;background:#2a2238;border:1px solid rgba(255,255,255,.25);position:relative;transition:background .2s}
+  #vhSet .tg::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#9b94a6;transition:transform .2s,background .2s}
+  #vhSet .opt.on .tg{background:#6a3fa0}#vhSet .opt.on .tg::after{transform:translateX(20px);background:#ffe9c2}
+  #vhSet footer{padding:10px 20px;border-top:1px solid rgba(191,174,142,.18);font-size:11.5px;letter-spacing:.08em;color:#6f6880;text-align:right}
+  #vhSet .control{padding:10px 12px;margin-bottom:8px;border:1px solid rgba(191,174,142,.2);background:rgba(22,10,38,.55)}
+  #vhSet .control label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;font-size:13px;color:#ece4d1}
+  #vhSet .control output{color:#ffd9a0}
+  #vhSet .control input[type="range"]{width:100%;margin-top:8px;accent-color:#b388ff}
+  #vhSet .control select{max-width:100%;background:#160d26;color:#ece4d1;border:1px solid rgba(255,214,150,.4);padding:7px 9px;font:inherit}
+  .vh-controller-select-popup{position:fixed;z-index:10000;max-height:min(280px,55vh);overflow:auto;padding:6px;background:linear-gradient(160deg,#1b1030,#080410);border:1px solid rgba(255,214,150,.7);box-shadow:0 12px 35px rgba(0,0,0,.7);color:#ece4d1;font-family:"Palatino Linotype","Book Antiqua",Georgia,serif}
+  .vh-controller-select-option{padding:10px 13px;border-bottom:1px solid rgba(191,174,142,.15);font-size:14px;cursor:pointer}
+  .vh-controller-select-option:last-child{border-bottom:0}
+  .vh-controller-select-option.selected{background:rgba(255,214,150,.18);outline:1px solid rgba(255,214,150,.75);color:#ffe0a8}
+  #vhSet footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  #vhSet .exit-main{background:#2b172d;color:#e8c7bd;border:1px solid rgba(220,150,130,.45);padding:8px 12px;font:inherit;letter-spacing:.06em;cursor:pointer}
+  #vhSet .exit-main:hover,#vhSet .exit-main:focus-visible{outline:2px solid #ffd54f;outline-offset:2px}
+  #vhSet .exit-confirm{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.78)}
+  #vhSet .exit-confirm[hidden]{display:none}
+  #vhSet .exit-confirm-card{width:min(420px,90%);padding:22px;background:linear-gradient(160deg,#1b1030,#080410);border:1px solid rgba(220,180,140,.55);box-shadow:0 12px 40px #000}
+  #vhSet .exit-confirm-card h3{margin:0 0 12px;color:#ffe0a8}
+  #vhSet .exit-confirm-card p{font-size:14px;line-height:1.5;color:#d0c6d5}
+  #vhSet .exit-confirm-card .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+  #vhSet .exit-confirm-card button{background:#302044;color:#f2e6d3;border:1px solid rgba(255,214,150,.4);padding:9px 14px;font:inherit;cursor:pointer}
+  #vhSet .exit-confirm-card button.primary{background:#4b2b45;border-color:rgba(255,190,150,.7);color:#ffe0c5}
+  #vhSet .exit-confirm-card button:focus-visible{outline:2px solid #ffd54f;outline-offset:2px}
+  #vhSet .video-note{padding:10px 12px;margin:0 0 9px;border-left:2px solid rgba(255,214,150,.48);background:rgba(22,10,38,.36);font-size:12px;line-height:1.5;color:#aaa1b1}
+  #vhSet .video-status{min-height:18px;margin:6px 0;color:#ffd9a0;font-size:12px;line-height:1.4}
+  #vhSet .video-confirm{padding:12px;border:1px solid rgba(255,214,150,.65);background:#211334;margin-bottom:10px}
+  #vhSet .video-confirm p{margin:0 0 9px;font-size:13px;line-height:1.4}
+  #vhSet .video-confirm button{background:#39224f;color:#fff0d2;border:1px solid rgba(255,214,150,.45);padding:7px 12px;margin-right:8px;font:inherit;cursor:pointer}
+  #vhSet .video-confirm button:hover,#vhSet .video-confirm button:focus-visible{outline:2px solid #ffd54f;outline-offset:2px}
+  #vhSet .remap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;margin-bottom:6px;border:1px solid rgba(191,174,142,.16);background:rgba(22,10,38,.45)}
+  #vhSet .remap b{font-weight:400;color:#ece4d1;font-size:13px}
+  #vhSet .remap button{min-width:74px;background:#2d2240;color:#ffd9a0;border:1px solid rgba(255,214,150,.35);padding:6px 8px;font:inherit;cursor:pointer}
+  #vhSet .reset{background:#2d2240;color:#ece4d1;border:1px solid rgba(191,174,142,.35);padding:8px 12px;font:inherit;cursor:pointer;margin-top:6px}
+  #vhSet .card{transform:scale(var(--vh-ui-scale,1));transform-origin:center}
+  #title .menuBtns,#creator .row,#loader .row{scale:var(--vh-ui-scale,1)}
+  #touch .b,#stick{scale:var(--vh-ui-scale,1)}
+  @media (max-width:560px),(max-height:420px){#vhSet nav{flex-basis:92px}#vhSet nav button{padding:8px 10px;font-size:11px}#vhSet .sw{flex-basis:56px}#vhSet .t em{display:none}#vhSet footer span{display:none}}
+  </style></head>
+<body><div id="wrap">
+<canvas id="game" width="960" height="540"></canvas>
+<div id="title" class="ds2 ds2-go ds2-done ds2-menu">
+  <canvas id="titleBg" width="1254" height="705"></canvas><p id="gatePrompt">Premi un tasto per iniziare</p>
+  <h1 aria-label="VHARGOTH" data-split="1"><span aria-hidden="true" style="--i: 0;">V</span><span aria-hidden="true" style="--i: 1;">H</span><span aria-hidden="true" style="--i: 2;">A</span><span aria-hidden="true" style="--i: 3;">R</span><span aria-hidden="true" style="--i: 4;">G</span><span aria-hidden="true" style="--i: 5;">O</span><span aria-hidden="true" style="--i: 6;">T</span><span aria-hidden="true" style="--i: 7;">H</span></h1>
+  <p class="sub">Cronache dell'Anima Spezzata</p>
+  <div class="menuBtns">
+    <button id="btnCont" hidden="">Continua</button>
+    <button id="btnCreate" style="--k: 0;">Crea Partita</button>
+    <button id="btnLoad" disabled="" style="--k: 1;">Carica Partita<em>nessuna partita salvata</em></button>
+    <button id="install" hidden="">Installa app</button>
+  <button id="btnSettings" style="--k: 2;">Impostazioni</button></div>
+</div>
+<div id="loader" hidden=""><h1>Carica Partita</h1><p class="lsub">Scegli il personaggio con cui riprendere il viaggio</p><div id="slots"></div><div class="row"><button id="backLoad">â† Indietro</button></div></div>
+<div id="creator" hidden=""><h1>Crea il tuo Eroe</h1><p>Personalizza l'aspetto prima di partire</p>
+<div class="row"><canvas id="prev" width="96" height="96"></canvas>
+<div class="col"><label>Aspetto <select id="skin"><option value="vegliante">Il Vegliante</option><option value="edran">Edran</option><option value="custom">Personalizzato (colori)</option></select></label>
+<label>Nome <input id="name" maxlength="14" value="Eroe"></label>
+<label>Abito <input type="color" id="body" value="#3a6ea5"></label>
+<label>Capelli <input type="color" id="hair" value="#8b4513"></label></div></div>
+<div class="row"><button id="backTitle">â† Indietro</button><button id="go">Inizia Avventura</button></div>
+</div>
+</div>
+<div id="touch">
+<div id="stick"><div id="knob"></div></div>
+<button class="b" id="bAtk" data-key="Space">âš”</button><button class="b" id="bBolt" data-key="KeyK">âœ¦</button>
+<button class="b" id="bNova" data-key="KeyQ">â—Ž</button><button class="b" id="bHeal" data-key="KeyF" hidden="">ðŸ§ª</button>
+<button class="b" id="bDash" data-key="ShiftLeft">â‡¢</button><button class="b" id="bUse" data-key="KeyE">E</button>
+<button class="b" id="bMap" data-key="KeyN">ðŸ—º</button><button class="b" id="bInv" data-key="KeyI">I</button>
+</div>
+<div id="ver">Vhargoth · Demo v0.5.11</div>
+<div id="boot" role="status" aria-live="polite" class="done"><div class="bar"><i style="width: 100%;"></i></div><span>Risorse pronte</span></div>
+<div id="loadGate" hidden=""><p>Caricamento delle risorseâ€¦</p><div class="bar"><i style="width: 100%;"></i></div><span class="pct">100%</span><button id="loadSkip" type="button" hidden="">Avvia comunque</button></div>
+<div id="rotate">Ruota il telefono in orizzontale â†»</div>
+<script src="js/core/Version.js"></script><script src="js/core/Utils.js"></script><script src="js/core/TitleFX.js"></script><script src="js/core/TitleBG.js"></script><script src="js/core/Collide.js"></script><script src="js/core/Input.js"></script><script src="js/core/Touch.js"></script><script src="js/core/DeviceHelp.js"></script><div id="devbar" role="group" aria-label="Dispositivi di input: tocca per vedere i comandi"><button class="dv on" type="button" data-dev="keyboard" title="Comandi: Tastiera" aria-label="Comandi Tastiera"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg></button><button class="dv" type="button" data-dev="mouse" title="Comandi: Mouse" aria-label="Comandi Mouse"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="5.5"></rect><path d="M12 2.5v7M6.5 9.5h11"></path></svg></button><button class="dv" type="button" data-dev="gamepad" title="Comandi: Controller" aria-label="Comandi Controller" hidden=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.9 3.1l.9 4.2a2.4 2.4 0 0 1-4.1 2.1L16 16H8l-2.6 1.4a2.4 2.4 0 0 1-4.1-2.1l.9-4.2A4 4 0 0 1 7 8z"></path><path d="M8 10.5v3M6.5 12h3M16 11h.01M18 13h.01"></path></svg></button><button class="dv" type="button" data-dev="touch" title="Comandi: Touch" aria-label="Comandi Touch" hidden=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V16a5 5 0 0 1-5 5h-1.5a5 5 0 0 1-4-2L4.5 15a1.5 1.5 0 0 1 2.3-1.9L9 15"></path></svg></button></div><div id="devHelp" hidden="" role="dialog" aria-label="Guida ai comandi"><div class="dhCard"><header><h2>Comandi</h2><button type="button" class="x" aria-label="Chiudi">✕</button></header><nav></nav><div class="dhBody"></div><footer></footer></div></div>
+<script src="js/core/AudioFX.js"></script><script src="js/core/Canopy.js"></script><script src="js/core/EnvFX.js"></script><script src="js/core/Assets.js"></script><script src="js/core/Renderer2D.js"></script><script src="js/core/AsciiFX.js"></script>
+<script src="js/systems/Soul.js"></script><script src="js/systems/Upgrades.js"></script><script src="js/systems/Save.js"></script>
+<script src="js/data/lore.js"></script><script src="js/data/world.js"></script><script src="js/data/palazzo.js"></script><script src="js/data/zoneLoader.js"></script><script src="js/data/zones.js"></script><script src="js/data/items.js"></script>
+<script src="js/entities/Entity.js"></script><script src="js/entities/Projectile.js"></script><script src="js/entities/Player.js"></script>
+<script src="js/entities/bosses/Boss.js"></script><script src="js/entities/bosses/Bosses.js"></script>
+<script src="js/scenes/ArenaScene.js"></script><script src="js/scenes/CutsceneScene.js"></script>
+<script src="js/scenes/WorldScene.js"></script><script src="js/entities/Foes.js"></script><script src="js/scenes/MenuScenes.js"></script><script src="js/core/Editor.js"></script>
+<script src="js/core/Game.js"></script><script src="js/core/Settings.js"></script><svg id="vhSvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <filter id="vh-viola" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="0.37 0.74 0.14 0 0  0.37 0.74 0.14 0 0  0.37 0.74 0.14 0 0  0 0 0 1 0"></feColorMatrix>
+    <feComponentTransfer><feFuncR type="table" tableValues="0 0.08 0.24 0.50 0.85"></feFuncR><feFuncG type="table" tableValues="0 0.02 0.07 0.20 0.58"></feFuncG><feFuncB type="table" tableValues="0 0.17 0.40 0.74 1"></feFuncB></feComponentTransfer></filter>
+  <filter id="vh-rosso" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="0.37 0.74 0.14 0 0  0.37 0.74 0.14 0 0  0.37 0.74 0.14 0 0  0 0 0 1 0"></feColorMatrix>
+    <feComponentTransfer><feFuncR type="table" tableValues="0 0.16 0.78 1 1"></feFuncR><feFuncG type="table" tableValues="0 0 0.03 0.80 1"></feFuncG><feFuncB type="table" tableValues="0 0.01 0.05 0.80 1"></feFuncB></feComponentTransfer></filter>
+  </defs></svg><div id="vhSet" hidden="" role="dialog" aria-label="Impostazioni"><div class="card"><header><h2>Impostazioni</h2><button class="x" aria-label="Chiudi">✕</button></header>
+    <div class="body"><nav><button class="on" data-cat="video">Video e Schermo</button><button data-cat="audio">Audio</button><button data-cat="controls">Controlli</button></nav>
+    <div class="pane" id="vhPane"><h3>Modalità schermo</h3><p class="hint">Fullscreen usa l’API del browser. Finestra mantiene il gioco nel browser; la modalità senza bordi richiede un wrapper desktop. Per sicurezza, il browser richiede un nuovo gesto per riattivare fullscreen dopo il riavvio.</p><div class="control"><label>Modalità schermo<select data-video="displayMode" aria-label="Modalità schermo"><option value="windowed">Finestra</option><option value="fullscreen">Schermo intero (Fullscreen)</option><option value="borderless" disabled="">Finestra senza bordi (wrapper desktop — non supportata)</option></select></label></div><div class="video-confirm" hidden=""><p></p><button type="button" data-confirm="yes">Conferma</button><button type="button" data-confirm="no">Ripristina</button></div><p class="video-status" role="status"></p><h3>Risoluzione dell’area di gioco</h3><p class="hint">Il browser non può cambiare la risoluzione fisica del monitor. Il gioco usa un canvas logico 960 × 540 e ridimensiona l’area mantenendo 16:9; i valori indicano la dimensione CSS massima, non la risoluzione del display.</p><div class="control"><label>Dimensione massima<select data-video="resolution" aria-label="Risoluzione dell’area di gioco"><option value="auto">Adattiva (mantiene 16:9)</option></select></label></div><h3>Scala dell’interfaccia</h3><div class="control"><label>Dimensione HUD e menu<select data-video="uiScale" aria-label="Scala dell’interfaccia"><option value="small">Piccola</option><option value="normal">Normale</option><option value="large">Grande</option></select></label></div><h3>Prestazioni</h3><div class="control"><label>Limite FPS<select data-video="fps" aria-label="Limite degli FPS"><option value="30">30 FPS</option><option value="60">60 FPS</option><option value="120">120 FPS</option><option value="unlimited">Illimitati</option></select></label></div><p class="video-note">Il limite riduce i disegni a schermo; simulazione, movimento, animazioni, collisioni e IA continuano a usare il tempo trascorso. Il browser e la frequenza del display restano il limite superiore.</p><p class="video-note">V-Sync: sincronizzazione gestita dal browser e dal compositore del sistema. Canvas 2D/WebGL non espongono un comando affidabile per forzarla o disattivarla, quindi non viene mostrato un interruttore fittizio.</p><h3>Tonalità cromatica</h3><p class="hint">Cambia i colori di tutto il gioco. Si attiva una tonalità alla volta: spegnendola si torna a quella predefinita.</p><div class="opt on" tabindex="0" role="switch" aria-checked="true"><span class="sw" style="background: linear-gradient(90deg, rgb(27, 18, 48), rgb(106, 63, 160) 40%, rgb(255, 213, 79) 70%, rgb(77, 166, 255));"></span><span class="t"><b>Predefinita</b><em>I colori originali del gioco.</em></span><span class="tg"></span></div><div class="opt" tabindex="0" role="switch" aria-checked="false"><span class="sw" style="background: linear-gradient(90deg, rgb(0, 0, 0), rgb(119, 119, 119) 55%, rgb(255, 255, 255));"></span><span class="t"><b>Bianco e nero</b><em>Monocromatico ad alto contrasto, come un vecchio film.</em></span><span class="tg"></span></div><div class="opt" tabindex="0" role="switch" aria-checked="false"><span class="sw" style="background: linear-gradient(90deg, rgb(0, 0, 0), rgb(26, 11, 56) 35%, rgb(90, 47, 176) 70%, rgb(212, 188, 255));"></span><span class="t"><b>Notte viola</b><em>Nero profondo e viola scuro; solo le luci più forti schiariscono in lavanda.</em></span><span class="tg"></span></div><div class="opt" tabindex="0" role="switch" aria-checked="false"><span class="sw" style="background: linear-gradient(90deg, rgb(0, 0, 0), rgb(92, 10, 18) 35%, rgb(224, 40, 40) 68%, rgb(255, 255, 255));"></span><span class="t"><b>Sangue e cenere</b><em>Nero, rosso e bianco: ombre cupe, rosso acceso, bagliori bianchi.</em></span><span class="tg"></span></div></div></div><footer><span>[O] apri/chiudi · ↑/↓ naviga · A/X conferma · [Esc] indietro</span><button type="button" class="exit-main">Esci al menu principale</button></footer></div>
+    <div class="exit-confirm" hidden="" role="dialog" aria-modal="true" aria-label="Conferma uscita"><div class="exit-confirm-card"><h3>Tornare al menu principale?</h3><p>La partita verrà salvata prima di tornare alla schermata iniziale. Potrai riprendere dal tuo ultimo punto di riposo e mantenere i progressi salvati.</p><p class="exit-status" role="status"></p><div class="actions"><button type="button" data-exit="cancel">Annulla</button><button type="button" class="primary" data-exit="confirm">Salva ed esci</button></div></div></div></div><button id="vhGear" title="Impostazioni [O]" aria-label="Impostazioni">⚙</button><script src="js/main.js"></script>
+<div id="log" style="position:fixed;left:4px;top:4px;z-index:9999;background:rgba(0,0,0,.85);color:#0f0;font:12px monospace;white-space:pre;padding:6px;max-width:60vw">1. Gioco avviato: player presente a (900,580)
+2. Scena: WorldScene zone=arena_boss_regina_rose fight=true bossAlive=true
+   player in arena a (960,1017)
+3a. Giocatore ingresso-&gt;centro (input reale): BLOCCATO a dist=306px (muro) fight=true fine=(960,839)
+3b. Giocatore centro-&gt;sinistra (input reale): BLOCCATO a dist=638px (muro) fine=(960,839)
+3c. Giocatore sinistra-&gt;destra (input reale): BLOCCATO a dist=33px (muro) fine=(1496,557)
+4. Fight gia' avviato dal movimento reale in 3a (attraversamento soglia confermato)
+4. Fight avviato all'attraversamento della soglia: boss=ReginaRose spawn=(1147,913) r=42
+5. Boss libero 6s: campioni=60 fuoriOuter=0 passoMax/100ms=438px pos=(1442,589) hp=1050
+6. Carica reale 0deg (aim player): fine=(1218,533) dist=258px dentro
+6. Carica reale 45deg (aim player): fine=(1142,715) dist=258px dentro
+6. Carica reale 90deg (aim player): fine=(960,791) dist=258px dentro
+6. Carica reale 135deg (aim player): fine=(778,715) dist=258px dentro
+6. Carica reale 180deg (aim player): fine=(702,533) dist=258px dentro
+6. Carica reale 225deg (aim player): fine=(778,351) dist=258px dentro
+6. Carica reale 270deg (aim player): fine=(960,382) dist=151px dentro
+6. Carica reale 315deg (aim player): fine=(1142,351) dist=258px dentro
+6. Cariche reali fuori arena: 0/8
+ERRORI JS: nessuno
+TEST_COMPLETO</div><script>
+(function(){
+  const L = document.getElementById('log');
+  const lines = [];
+  window.__errors = [];
+  window.addEventListener('error', e => { window.__errors.push('JS: ' + (e.message || e.error)); });
+  function log(s){ lines.push(s); L.textContent = lines.join('\n'); }
+  function wait(ms){ return new Promise(r => setTimeout(r, ms)); }
+  function waitFor(fn, timeout, label){
+    return new Promise((res, rej) => {
+      const t0 = Date.now();
+      const iv = setInterval(() => {
+        let v = false;
+        try { v = fn(); } catch(e) { v = false; }
+        if (v) { clearInterval(iv); res(v); }
+        else if (Date.now() - t0 > timeout) { clearInterval(iv); rej(new Error('timeout: ' + label)); }
+      }, 100);
+    });
+  }
+  (async () => {
+    try {
+      await waitFor(() => window.game && typeof window.game.start === 'function', 30000, 'window.game.start');
+      window.game.start({ name: 'TestArena', body: '#3a6ea5', hair: '#8b4513', skin: 'vegliante' });
+      await waitFor(() => window.game.player, 10000, 'game.player');
+      log('1. Gioco avviato: player presente a (' + Math.round(window.game.player.x) + ',' + Math.round(window.game.player.y) + ')');
+
+      const g = window.game;
+      const p = g.player;
+      p.hp = 99999; p.maxHp = 99999;
+
+      // Entrata diretta nell'arena (stesso spawn usato dall'exit di stanza_pre_regina_rose)
+      g.setScene(new WorldScene(g, 'arena_boss_regina_rose', 960, 1017));
+      // Loop RAF fermato: il driver chiama sc.update(1/60) in modo sincrono/deterministico.
+      // In headless il virtual-time fa scadere i timer prima che girino abbastanza frame RAF.
+      g.paused = true;
+      // Render disabilitato in headless: Game.loop disegna comunque a ogni RAF anche da paused,
+      // e il draw ASCII brucia il budget di tempo virtuale prima che il test sincrono finisca.
+      if (g.scene) g.scene.draw = function(){};
+      if (window.Settings) window.Settings.renderDue = function(){ return false; };
+      await wait(300);
+      const sc = g.scene;
+      log('2. Scena: ' + sc.constructor.name + ' zone=' + (sc.zoneId || '?') + ' fight=' + !!(sc.Z.col && sc.Z.col.fight) + ' bossAlive=' + !!sc.bossAliveHere);
+      log('   player in arena a (' + Math.round(p.x) + ',' + Math.round(p.y) + ')');
+
+      // Movimento con input reale: dispatch keydown/keyup verso il target piu' vicino.
+      // Il crossing della soglia (WorldScene.update:749) e' calcolato frame-su-frame dentro
+      // updateBase, quindi solo input veri possono innescarlo: assegnare p.x/p.y lo elude.
+      const keyEvent = (type, code) => new KeyboardEvent(type, { code: code, key: code, bubbles: true, cancelable: true });
+      const held = new Set();
+      function setHeld(code, on){
+        if (on && !held.has(code)) { held.add(code); window.dispatchEvent(keyEvent('keydown', code)); }
+        if (!on && held.has(code)) { held.delete(code); window.dispatchEvent(keyEvent('keyup', code)); }
+      }
+      function releaseAllKeys(){ for (const c of Array.from(held)) setHeld(c, false); }
+      // Guida sincrona: ad ogni frame imposta i tasti reali verso il target, poi chiama
+      // sc.update(1/60). Niente timer: la soglia viene attraversata dentro updateBase,
+      // esattamente come nel gioco vero (snapshot riga 733 -> movimento -> check riga 749).
+      // Async con pacing: un await ogni 30 frame lascia respirare il renderer headless.
+      async function driveToward(tx, ty, maxFrames, stopWhen){
+        let stuck = 0, lp = { x: p.x, y: p.y }, reached = false, stopped = false;
+        for (let f = 0; f < maxFrames; f++) {
+          if (f % 30 === 29) await wait(0);
+          const dx = tx - p.x, dy = ty - p.y;
+          reached = Math.hypot(dx, dy) < 14;
+          try { stopped = stopWhen ? !!stopWhen() : false; } catch(e) {}
+          if (reached || stopped) break;
+          setHeld('ArrowRight', dx > 24);
+          setHeld('ArrowLeft', dx < -24);
+          setHeld('ArrowUp', dy < -24);
+          setHeld('ArrowDown', dy > 24);
+          sc.update(1 / 60);
+          if (Math.hypot(p.x - lp.x, p.y - lp.y) < 0.5) {
+            if (++stuck > 90) break;
+          } else stuck = 0;
+          lp = { x: p.x, y: p.y };
+        }
+        releaseAllKeys();
+        return { reached: reached, stopped: stopped, stuck: stuck > 90, x: p.x, y: p.y, dist: Math.hypot(tx - p.x, ty - p.y) };
+      }
+      async function stepFrames(n){ for (let i = 0; i < n; i++) { if (i % 30 === 29) await wait(0); sc.update(1 / 60); } }
+      let r = await driveToward(960, 533, 60 * 12);
+      log('3a. Giocatore ingresso->centro (input reale): ' + (r.reached ? 'OK' : ('BLOCCATO a dist=' + Math.round(r.dist) + 'px' + (r.stuck ? ' (muro)' : ''))) + ' fight=' + !!sc.fightStarted + ' fine=(' + Math.round(r.x) + ',' + Math.round(r.y) + ')');
+      r = await driveToward(400, 533, 60 * 12);
+      log('3b. Giocatore centro->sinistra (input reale): ' + (r.reached ? 'OK' : ('BLOCCATO a dist=' + Math.round(r.dist) + 'px' + (r.stuck ? ' (muro)' : ''))) + ' fine=(' + Math.round(r.x) + ',' + Math.round(r.y) + ')');
+      r = await driveToward(1520, 533, 60 * 12);
+      log('3c. Giocatore sinistra->destra (input reale): ' + (r.reached ? 'OK' : ('BLOCCATO a dist=' + Math.round(r.dist) + 'px' + (r.stuck ? ' (muro)' : ''))) + ' fine=(' + Math.round(r.x) + ',' + Math.round(r.y) + ')');
+
+      // Test B: riparte dall'ingresso e sale: il crossing deve partire entro i frame sincroni
+      if (!sc.fightStarted) {
+        p.x = 960; p.y = 1017; releaseAllKeys(); await stepFrames(10);
+        const rr = await driveToward(960, 533, 60 * 12, () => sc.fightStarted && sc.boss);
+        log('4. Salita da ingresso: attraversata=' + !!rr.stopped + ' player=(' + Math.round(p.x) + ',' + Math.round(p.y) + ')');
+      } else {
+        log('4. Fight gia\' avviato dal movimento reale in 3a (attraversamento soglia confermato)');
+      }
+      if (sc.fightStarted && sc.boss) {
+        log('4. Fight avviato all\'attraversamento della soglia: boss=' + sc.boss.constructor.name + ' spawn=(' + Math.round(sc.boss.x) + ',' + Math.round(sc.boss.y) + ') r=' + sc.boss.r);
+      } else {
+        releaseAllKeys();
+        log('4. FIGHT NON AVVIATO con input reale (player a ' + Math.round(p.x) + ',' + Math.round(p.y) + ')');
+      }
+
+      // Test C: il boss si muove (IA vera) e resta dentro l'outer; poi carica forzata contro poly/outer
+      if (sc.boss) {
+        // Lascia finire l'intro (bossIntro ~3.3s = 198 frame), poi 6s di IA vera a frame sincroni.
+        await stepFrames(240);
+        let escaped = 0, samples = 0, maxStep = 0, last = { x: sc.boss.x, y: sc.boss.y };
+        for (let f = 0; f < 60 * 6; f++) {
+          if (f % 30 === 29) await wait(0);
+          sc.update(1 / 60);
+          if (f % 6 === 0) {
+            samples++;
+            const step = Math.hypot(sc.boss.x - last.x, sc.boss.y - last.y);
+            if (step > maxStep) maxStep = step;
+            last = { x: sc.boss.x, y: sc.boss.y };
+            if (!Collide.nearest(sc.boss.x, sc.boss.y, sc.Z.col.outer).inside) escaped++;
+          }
+        }
+        log('5. Boss libero 6s: campioni=' + samples + ' fuoriOuter=' + escaped + ' passoMax/100ms=' + Math.round(maxStep) + 'px pos=(' + Math.round(sc.boss.x) + ',' + Math.round(sc.boss.y) + ') hp=' + Math.round(sc.boss.hp));
+
+        // Cariche reali via Boss.update: piazza il player nella direzione voluta cosi'
+        // la vera m_charge mira li' (aim), poi esegui 28 update(dt=1/60) della durata carica.
+        // Deve fermarsi su poly/outer, mai uscirne. Non muove mano il boss: prova il patch.
+        const b = sc.boss;
+        const origCo = b.co;
+        b.co = (function*(){ while (true) { yield 1; } })();
+        let badCharge = 0;
+        for (const deg of [0, 45, 90, 135, 180, 225, 270, 315]) {
+          b.x = 960; b.y = 533; b.vx = 0; b.vy = 0; b.wait = 99;
+          const a = deg * Math.PI / 180;
+          p.x = 960 + Math.cos(a) * 220; p.y = 533 + Math.sin(a) * 220;
+          const pq = sc.collide(p.x, p.y, Math.min(p.r || 11, 11));
+          p.x = pq[0]; p.y = pq[1];
+          // Esegui la vera coroutine di carica in manuale: stessa fisica di m_charge.
+          const gen = b.m_charge();
+          let step = gen.next();
+          for (let i = 0; i < 40 && !step.done; i++) {
+            for (let j = 0; j < 36 && !step.done; j++) b.update(1 / 60, sc);
+            step = gen.next();
+          }
+          const inside = Collide.nearest(b.x, b.y, sc.Z.col.outer).inside;
+          const moved = Math.hypot(b.x - 960, b.y - 533);
+          if (!inside) badCharge++;
+          log('6. Carica reale ' + deg + 'deg (aim player): fine=(' + Math.round(b.x) + ',' + Math.round(b.y) + ') dist=' + Math.round(moved) + 'px ' + (inside ? 'dentro' : 'FUORI'));
+        }
+        b.co = origCo;
+        log('6. Cariche reali fuori arena: ' + badCharge + '/8');
+      } else {
+        log('5. Boss assente: test IA/cariche saltati');
+      }
+
+      log('ERRORI JS: ' + (window.__errors.length ? window.__errors.join(' | ') : 'nessuno'));
+      log('TEST_COMPLETO');
+    } catch(e) {
+      log('ERRORE TEST: ' + e.message);
+      log('stack: ' + (e.stack || '').split('\n').slice(0, 3).join(' / '));
+    }
+  })();
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,51 @@
+﻿=== VERIFICA COLLEGAMENTI BIDIREZIONALI ===
+
+✅ arena_boss_regina_rose <-> stanza_pre_regina_rose: OK (0.0px)
+✅ bastione <-> santuario: OK (0.0px)
+⚠️  catacombe -> santuario: DISALLINEAMENTO 581.3px
+    catacombe.exit: sx=805, sy=1523
+    santuario.reverse: x=234, y=1414
+✅ cupola_di_vetro <-> stanza_portale_uno: OK (0.0px)
+✅ cupola_di_vetro <-> giardini_centro: OK (0.0px)
+✅ foresta_pt1 <-> foresta_pt2: OK (0.0px)
+✅ foresta_pt1 <-> santuario: OK (0.0px)
+✅ foresta_pt2 <-> ingresso_giardino: OK (0.0px)
+✅ foresta_pt2 <-> foresta_pt1: OK (0.0px)
+✅ giardini_centro <-> labirinto: OK (0.0px)
+✅ giardini_centro <-> cupola_di_vetro: OK (0.0px)
+✅ giardini_centro <-> via_reale: OK (0.0px)
+✅ ingresso_giardino <-> via_reale: OK (0.0px)
+✅ ingresso_giardino <-> foresta_pt2: OK (0.0px)
+✅ labirinto <-> giardini_centro: OK (0.0px)
+✅ palude <-> santuario: OK (0.0px)
+✅ reame_di_cristallo <-> via_del_cristallo: OK (0.0px)
+✅ reame_di_cristallo <-> stanza_portale_uno: OK (0.0px)
+⚠️  santuario -> villaggio: DISALLINEAMENTO 845.2px
+    santuario.exit: sx=1780, sy=600
+    villaggio.reverse: x=960, y=805
+⚠️  santuario -> palude: DISALLINEAMENTO 1415.0px
+    santuario.exit: sx=150, sy=580
+    palude.reverse: x=1547, y=805
+⚠️  santuario -> bastione: DISALLINEAMENTO 996.6px
+    santuario.exit: sx=950, sy=1080
+    bastione.reverse: x=805, y=94
+❌ santuario -> tut_3: zona destinazione NON ESISTE
+⚠️  santuario -> catacombe: DISALLINEAMENTO 1548.5px
+    santuario.exit: sx=1540, sy=160
+    catacombe.reverse: x=805, y=1523
+✅ santuario <-> foresta_pt1: OK (0.0px)
+✅ stanza_portale_uno <-> cupola_di_vetro: OK (0.0px)
+⚠️  stanza_portale_uno -> reame_di_cristallo: DISALLINEAMENTO 706.0px
+    stanza_portale_uno.exit: sx=960, sy=758
+    reame_di_cristallo.reverse: x=960, y=52
+✅ stanza_pre_regina_rose <-> arena_boss_regina_rose: OK (0.0px)
+✅ stanza_pre_regina_rose <-> ultimo_portale: OK (0.0px)
+✅ ultimo_portale <-> via_del_cristallo: OK (0.0px)
+✅ ultimo_portale <-> stanza_pre_regina_rose: OK (6.0px)
+✅ via_del_cristallo <-> ultimo_portale: OK (0.0px)
+✅ via_del_cristallo <-> reame_di_cristallo: OK (0.0px)
+✅ via_reale <-> giardini_centro: OK (0.0px)
+✅ via_reale <-> ingresso_giardino: OK (0.0px)
+✅ villaggio <-> santuario: OK (0.0px)
+
+=== RISULTATO: 7 problemi trovati ===

@@ -1,0 +1,242 @@
+/* Schermata introduttiva di attivazione musica (mostrata una sola volta all'avvio iniziale) */
+#audioIntro{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2vh,18px);
+  padding:clamp(20px,5vw,48px);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(ellipse at 50% 44%,#14161c 0%,#07080b 56%,#010103 100%);
+  font-family:"Trajan Pro","Cinzel","Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;
+  text-align:center;opacity:1;transition:opacity .5s ease}
+#audioIntro::before{content:"";position:absolute;inset:clamp(12px,2.5vw,24px);border:1px solid rgba(210,218,230,.18);pointer-events:none}
+#audioIntro::after{content:"";position:absolute;inset:clamp(16px,3vw,30px);border:1px solid rgba(148,156,170,.11);pointer-events:none}
+#audioIntro[hidden]{display:none}
+#audioIntro.out{opacity:0;pointer-events:none}
+#audioIntro .ai-crest{display:flex;align-items:center;gap:14px;color:#dce2ec;font-size:clamp(14px,2.4vw,20px);text-shadow:0 0 14px rgba(220,228,242,.26)}
+#audioIntro .ai-crest span{display:block;width:clamp(42px,10vw,120px);height:1px;background:linear-gradient(90deg,transparent,rgba(196,204,218,.42),rgba(232,238,248,.68))}
+#audioIntro .ai-crest span:last-child{transform:scaleX(-1)}
+#audioIntro .ai-brand{font-size:clamp(24px,4.8vw,46px);letter-spacing:.34em;margin-right:-.34em;color:#edf0f5;
+  text-shadow:0 2px 0 #050608,0 0 24px rgba(220,228,242,.26),0 0 48px rgba(0,0,0,.85)}
+#audioIntro .ai-rule{width:clamp(120px,30vw,300px);height:1px;background:linear-gradient(90deg,transparent,rgba(168,176,192,.35),rgba(232,238,248,.78),rgba(168,176,192,.35),transparent);opacity:.85}
+#audioIntro .ai-msg{margin:4px 0 0;max-width:min(680px,88%);font-size:clamp(14px,2.2vw,20px);line-height:1.55;letter-spacing:.12em;
+  color:#e2e6ee;text-shadow:0 0 16px rgba(0,0,0,.95),0 0 22px rgba(210,218,232,.14);animation:aiBreath 3.2s ease-in-out infinite}
+#audioIntro .ai-hints{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin-top:8px;max-width:min(680px,92%)}
+#audioIntro .ai-hint{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1px solid rgba(210,218,230,.24);
+  background:linear-gradient(180deg,rgba(20,22,28,.82),rgba(7,8,11,.90));color:#cfd5e0;
+  font-size:clamp(10.5px,1.5vw,12.5px);letter-spacing:.18em;text-transform:uppercase;
+  box-shadow:0 0 16px rgba(0,0,0,.62),inset 0 0 10px rgba(220,228,242,.05)}
+#audioIntro .ai-hint b{display:inline-block;padding:1px 7px;border:1px solid rgba(220,228,242,.52);border-radius:3px;
+  color:#f4f7fb;background:rgba(46,52,64,.48);font-weight:600;letter-spacing:.08em;text-shadow:0 0 8px rgba(220,228,242,.26)}
+#audioIntro .ai-sep{color:#8e2234;font-size:16px;opacity:.75}
+#audioIntro .ai-note{margin:2px 0 0;max-width:min(560px,86%);font-size:clamp(10px,1.35vw,12px);line-height:1.45;
+  letter-spacing:.06em;color:rgba(182,188,200,.72);font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;
+  text-shadow:0 1px 6px rgba(0,0,0,.9)}
+#audioIntro .ai-rune{margin-top:6px;font-size:clamp(14px,2vw,18px);color:#8e2234;opacity:.78;animation:aiBreath 2.6s ease-in-out infinite reverse}
+#audioIntro:focus-visible{outline:1px solid rgba(220,228,242,.58);outline-offset:-10px}
+@media (max-width:520px){#audioIntro .ai-sep{display:none}#audioIntro .ai-hints{gap:8px}}
+@keyframes aiBreath{0%,100%{opacity:.52}50%{opacity:1}}
+
+/* Schermata iniziale VHARGOTH — Nero ossidiana, antracite e argento freddo (cremisi solo come accento secondario) */
+#title.ds2{--w:min(100vw,177.78vh);gap:calc(var(--w)*.01);justify-content:center;position:absolute;
+  font-family:"Trajan Pro","Cinzel","Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;background:#010103}
+#titleBg{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+#title.ds2>*:not(#titleBg){position:relative;z-index:1}
+
+#title .crest{display:none}
+#title.ds2 .crest{display:flex;align-items:center;gap:calc(var(--w)*.012);color:#dce2ec;font-size:calc(var(--w)*.018);opacity:0;
+  text-shadow:0 0 12px rgba(220,228,242,.32);margin-bottom:calc(var(--w)*.002)}
+#title.ds2 .crest span{display:block;width:calc(var(--w)*.095);height:1px;background:linear-gradient(90deg,transparent,rgba(196,204,218,.42),rgba(232,238,248,.68))}
+#title.ds2 .crest span:last-child{transform:scaleX(-1)}
+#title.ds2-go .crest{animation:ds2Fade 1.6s ease-out .5s forwards}
+
+#title.ds2 h1{margin:0;font-weight:400;font-size:calc(var(--w)*.114);letter-spacing:.18em;margin-right:-.18em;line-height:1;
+  color:#edf0f5;white-space:nowrap;
+  text-shadow:0 2px 0 #06070a,0 0 .20em rgba(220,228,242,.32),0 0 .75em rgba(150,162,184,.22),0 0 1.3em rgba(0,0,0,.92);
+  animation:ds2Pulse 5.5s ease-in-out 4.0s infinite alternate}
+#title.ds2 h1 span{display:inline-block;opacity:0;filter:blur(16px);transform:translateY(.06em) scale(1.16)}
+#title.ds2-go h1 span{animation:ds2Letter 1.75s cubic-bezier(.2,.6,.2,1) forwards;animation-delay:calc(.65s + var(--i)*.16s)}
+
+#title.ds2 .sub{position:relative;margin:0;font-size:calc(var(--w)*.018);letter-spacing:.48em;margin-right:-.48em;
+  text-transform:uppercase;color:#cfd5e0;opacity:0;display:flex;align-items:center;gap:1.5em;white-space:nowrap;
+  text-shadow:0 0 12px rgba(0,0,0,.95)}
+#title.ds2 .sub::before,#title.ds2 .sub::after{content:"";width:calc(var(--w)*.085);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(168,176,192,.36),rgba(232,238,248,.74))}
+#title.ds2 .sub::after{transform:scaleX(-1)}
+#title.ds2-go .sub{animation:ds2Fade 1.9s ease-out 2.7s forwards}
+
+#title.ds2 .menuBtns{margin-top:calc(var(--w)*.032);gap:calc(var(--w)*.007);width:min(380px,82%);pointer-events:none}
+#title.ds2-menu .menuBtns{pointer-events:auto}
+#title.ds2 .menuBtns button{position:relative;background:linear-gradient(90deg,transparent,rgba(12,14,18,.68),transparent);
+  border:0;border-top:1px solid rgba(210,218,230,.14);border-bottom:1px solid rgba(210,218,230,.14);
+  color:#d0d6e0;font:400 calc(var(--w)*.018)/1.25 "Trajan Pro","Cinzel","Palatino Linotype",Georgia,serif;
+  letter-spacing:.32em;text-transform:uppercase;padding:.72em 1.2em;opacity:0;cursor:pointer;
+  transition:color .24s,text-shadow .24s,background .24s,border-color .24s,transform .24s}
+#title.ds2 .menuBtns button::before,#title.ds2 .menuBtns button::after{content:"◈";position:absolute;top:50%;transform:translateY(-50%);
+  font-size:.75em;color:#9c2436;opacity:0;transition:opacity .24s,transform .24s}
+#title.ds2 .menuBtns button::before{left:.8em}
+#title.ds2 .menuBtns button::after{right:.8em}
+#title.ds2 .menuBtns button:hover:not(:disabled),#title.ds2 .menuBtns button:focus-visible{
+  color:#ffffff;text-shadow:0 0 .85em rgba(220,228,242,.52);
+  background:linear-gradient(90deg,transparent,rgba(205,214,228,.16),rgba(232,238,248,.10),rgba(205,214,228,.16),transparent);
+  border-color:rgba(224,230,242,.62);transform:scale(1.02);outline:0}
+#title.ds2 .menuBtns button:hover:not(:disabled)::before,#title.ds2 .menuBtns button:focus-visible::before,
+#title.ds2 .menuBtns button:hover:not(:disabled)::after,#title.ds2 .menuBtns button:focus-visible::after{opacity:.9}
+#title.ds2 .menuBtns button:disabled{opacity:.3!important;background:none;cursor:not-allowed}
+#title.ds2-go .menuBtns button{animation:ds2Fade 1.15s ease-out forwards;animation-delay:calc(3.9s + var(--k,0)*.28s)}
+#title.ds2 .menuBtns button[hidden]{display:none}
+#title.ds2 .menuBtns button em{display:block;font-style:normal;font-size:.60em;letter-spacing:.2em;color:#a8b0be;opacity:.82;margin-top:.32em}
+#title.ds2 small{font-family:inherit;font-size:calc(var(--w)*.0115);letter-spacing:.08em;color:#9298a6;opacity:0;max-width:88%}
+#title.ds2 #mode{font-size:calc(var(--w)*.0125);letter-spacing:.2em;text-transform:uppercase;color:#a0a6b4;text-decoration:none;border-bottom:1px solid rgba(196,204,218,.38)}
+#title.ds2 #mode:hover{color:#f4f7fb;border-bottom-color:#dce2ec}
+#title.ds2 .row{opacity:0}
+#title.ds2-go .row,#title.ds2-go small{animation:ds2Fade 1.4s ease-out 5.0s forwards}
+
+/* Transizione elegante tra schermate */
+#screenFade{position:fixed;inset:0;z-index:90;background:#000;opacity:0;pointer-events:none;transition:opacity .42s ease}
+#screenFade.on{opacity:1;pointer-events:auto}
+
+/* salto dell'animazione: stato finale immediato */
+#title.ds2-done .crest,#title.ds2-done h1,#title.ds2-done h1 span,#title.ds2-done .sub,#title.ds2-done .menuBtns button,#title.ds2-done .row,#title.ds2-done small{animation:none!important;opacity:1;filter:none;transform:none}
+#title.ds2-done .menuBtns button:disabled{opacity:.3}
+@keyframes ds2Letter{0%{opacity:0;filter:blur(16px);transform:translateY(.06em) scale(1.16)}55%{opacity:.92}100%{opacity:1;filter:blur(0);transform:none}}
+@keyframes ds2Fade{from{opacity:0}to{opacity:1}}
+@keyframes ds2Pulse{
+  from{text-shadow:0 2px 0 #06070a,0 0 .18em rgba(220,228,242,.26),0 0 .65em rgba(140,152,172,.16),0 0 1.2em rgba(0,0,0,.92)}
+  to{text-shadow:0 2px 0 #06070a,0 0 .30em rgba(242,246,252,.46),0 0 .95em rgba(186,198,218,.28),0 0 1.5em rgba(0,0,0,.92)}}
+@media (max-height:420px){#title.ds2 small{display:none}}
+@media (prefers-reduced-motion:reduce){#title.ds2 *{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}}
+
+/* Schermata «Carica Partita» — nero ossidiana, antracite e argento freddo */
+#loader{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;overflow:auto;
+  background:radial-gradient(ellipse at 50% 36%,#14161c 0%,#06070a 60%,#010103 100%);
+  font-family:"Trajan Pro","Cinzel","Palatino Linotype",Georgia,serif;color:#e6eaf2;animation:ds2Fade .28s ease-out}
+#loader::before{content:"";position:fixed;inset:14px;border:1px solid rgba(210,218,230,.18);pointer-events:none}
+#loader::after{content:"";position:fixed;inset:19px;border:1px solid rgba(148,156,170,.12);pointer-events:none}
+#loader[hidden]{display:none}
+#loader h1{margin:0;font-weight:400;font-size:clamp(26px,5vw,42px);letter-spacing:.22em;color:#edf0f5;text-shadow:0 2px 0 #050608,0 0 .6em rgba(220,228,242,.24)}
+#loader .lsub{margin:0 0 4px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#a4acb9;text-align:center}
+#slots{display:flex;flex-direction:column;gap:8px;width:min(640px,94%);max-height:52vh;overflow:auto;padding:3px}
+.slot{display:flex;align-items:center;gap:14px;padding:12px 15px;border:1px solid rgba(196,204,218,.22);border-left:2px solid #781f2e;
+  background:linear-gradient(90deg,rgba(20,22,28,.90),rgba(8,9,13,.94));cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.55);
+  transition:border-color .2s,background .2s,box-shadow .2s,transform .18s}
+.slot:hover,.slot:focus-visible{border-color:rgba(226,232,244,.70);background:linear-gradient(90deg,rgba(32,36,46,.90),rgba(12,14,19,.95));box-shadow:0 0 22px rgba(206,216,236,.16);transform:translateX(2px);outline:0}
+.slot .sw{flex:0 0 auto;width:12px;height:12px;transform:rotate(45deg);border:1px solid rgba(220,228,242,.68);background:linear-gradient(135deg,#2a303c,#0e1015);box-shadow:0 0 8px rgba(0,0,0,.7),inset 0 0 3px rgba(220,228,242,.35)}
+.slot .si{flex:1;min-width:0}.slot b{display:block;font-weight:400;font-size:18px;letter-spacing:.14em;color:#edf0f5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot em{display:block;font-style:normal;font-size:12px;letter-spacing:.06em;color:#a0a8b6;margin-top:3px}
+.slot .del{flex:0 0 auto;background:rgba(14,16,21,.84);border:1px solid rgba(196,204,218,.26);color:#a4acb9;font:11.5px "Palatino Linotype",Georgia,serif;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.slot .del:hover{color:#fff;border-color:#c44055;background:rgba(104,22,36,.42)}.slot .del.sure{color:#fff;background:#781a2a;border-color:#d85a6f}
+#loader .row button{background:linear-gradient(180deg,#1a1e26,#0b0c10);border:1px solid rgba(210,218,230,.34);color:#e2e6ee;
+  font:13px "Trajan Pro","Cinzel","Palatino Linotype",Georgia,serif;letter-spacing:.26em;text-transform:uppercase;padding:10px 20px;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 14px rgba(0,0,0,.55);
+  transition:border-color .2s,color .2s,box-shadow .2s,transform .16s}
+#loader .row button:hover{color:#fff;border-color:#e2e8f2;box-shadow:0 0 16px rgba(206,216,236,.24);transform:translateY(-1px)}
+
+/* Schermata «CREAZIONE DEL PERSONAGGIO» — Estetica soulslike gotica (nero ossidiana, antracite, argento freddo) */
+#creator{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(14px,2.4vh,26px) clamp(14px,3vw,30px);overflow:auto;-webkit-overflow-scrolling:touch;
+  background:radial-gradient(ellipse at 50% 24%,#14171e 0%,#07080b 58%,#010103 100%);
+  font-family:"Trajan Pro","Cinzel","Palatino Linotype",Georgia,serif;color:#e6eaf2;animation:ds2Fade .3s ease-out}
+#creator::before{content:"";position:fixed;inset:clamp(10px,1.8vw,18px);border:1px solid rgba(210,218,230,.17);pointer-events:none}
+#creator::after{content:"";position:fixed;inset:clamp(14px,2.3vw,23px);border:1px solid rgba(148,156,170,.10);pointer-events:none}
+#creator[hidden]{display:none}
+
+.creator-shell{position:relative;z-index:1;width:min(860px,94vw);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vh,18px);margin:auto 0}
+
+/* 1. Intestazione */
+.creator-head{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.creator-crest{display:flex;align-items:center;gap:12px;color:#cfd6e2;font-size:12px;opacity:.85}
+.creator-crest span{display:block;width:clamp(46px,9vw,108px);height:1px;background:linear-gradient(90deg,transparent,rgba(196,204,218,.35),rgba(232,238,248,.68))}
+.creator-crest span:last-child{transform:scaleX(-1)}
+.creator-crest b{color:#9c2436;font-weight:400;font-size:11px;text-shadow:0 0 8px rgba(156,36,54,.4)}
+#creator h1{margin:0;font-weight:400;font-size:clamp(20px,3.2vw,32px);letter-spacing:.24em;margin-right:-.24em;color:#edf0f5;
+  text-shadow:0 2px 0 #050608,0 0 22px rgba(220,228,242,.22)}
+.creator-sub{margin:0;font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;font-style:italic;font-size:clamp(12px,1.45vw,13.5px);letter-spacing:.05em;color:#9ea6b4;max-width:600px}
+
+/* 2. Campo Nome gotico */
+.creator-field{width:min(440px,96%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.creator-label{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#b2bac8}
+.creator-input-wrap{position:relative;width:100%;display:flex;align-items:center;
+  background:linear-gradient(180deg,#08090d,#040507);
+  border:1px solid rgba(196,204,218,.34);
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.85),0 6px 20px rgba(0,0,0,.45);
+  transition:border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.creator-input-wrap::before,.creator-input-wrap::after{content:"";position:absolute;width:8px;height:8px;pointer-events:none;border-color:rgba(220,228,242,.52);border-style:solid;transition:border-color .22s ease}
+.creator-input-wrap::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+.creator-input-wrap::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.creator-input-wrap:focus-within{border-color:rgba(232,238,248,.82);box-shadow:0 0 18px rgba(206,216,236,.20),inset 0 0 12px rgba(206,216,236,.07);background:linear-gradient(180deg,#0d0f15,#06070a)}
+.creator-input-wrap:focus-within::before,.creator-input-wrap:focus-within::after{border-color:#edf2f8}
+.ci-orn{flex:0 0 auto;padding:0 12px;font-size:10px;color:rgba(196,204,218,.48);transition:color .22s ease,text-shadow .22s ease;pointer-events:none}
+.creator-input-wrap:focus-within .ci-orn{color:#dce2ec;text-shadow:0 0 8px rgba(220,228,242,.5)}
+#creator #name{flex:1;min-width:0;width:100%;background:transparent;border:0;color:#f0f3f8;
+  font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;font-size:clamp(14px,2vw,17px);letter-spacing:.08em;text-align:center;
+  padding:clamp(9px,1.4vh,12px) 4px;outline:0}
+#creator #name::placeholder{color:rgba(168,176,190,.55);font-style:italic;letter-spacing:.04em}
+
+/* 3. Sezione Origini */
+.creator-origins{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.creator-sec-head{display:flex;align-items:center;gap:14px;width:min(640px,96%)}
+.creator-sec-head .sec-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(196,204,218,.38))}
+.creator-sec-head .sec-line:last-child{background:linear-gradient(90deg,rgba(196,204,218,.38),transparent)}
+.creator-sec-head h2{margin:0;font-weight:400;font-size:clamp(12px,1.65vw,14.5px);letter-spacing:.26em;text-transform:uppercase;color:#d6dce6;white-space:nowrap}
+.creator-sec-note{margin:0 0 4px;font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;font-size:11.5px;letter-spacing:.08em;color:#8e96a5;text-align:center}
+
+/* 4. Griglia e Schede Origine */
+.origin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;width:100%;margin-top:2px}
+.origin-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
+  padding:clamp(10px,1.6vh,15px) clamp(10px,1.4vw,14px);
+  background:linear-gradient(168deg,rgba(18,20,26,.94) 0%,rgba(8,9,13,.97) 100%);
+  border:1px solid rgba(186,194,210,.20);color:#cfd5e0;cursor:pointer;
+  font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;
+  box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);
+  transition:opacity .22s ease,border-color .22s ease,box-shadow .22s ease,transform .2s ease,background .22s ease}
+.origin-card::before,.origin-card::after{content:"";position:absolute;width:8px;height:8px;border-color:rgba(196,204,218,.30);border-style:solid;pointer-events:none;transition:border-color .22s ease}
+.origin-card::before{top:3px;left:3px;border-width:1px 0 0 1px}
+.origin-card::after{bottom:3px;right:3px;border-width:0 1px 1px 0}
+.origin-grid.has-selection .origin-card:not(.is-selected){opacity:.62}
+.origin-card:hover,.origin-card:focus-visible{opacity:.94;border-color:rgba(218,226,242,.56);transform:translateY(-1px);outline:0}
+.origin-grid.has-selection .origin-card:not(.is-selected):hover{opacity:.88}
+.origin-card.is-selected{opacity:1;
+  background:radial-gradient(ellipse at 50% 0%,rgba(218,226,242,.15),transparent 66%),linear-gradient(168deg,rgba(26,29,38,.96) 0%,rgba(10,11,16,.98) 100%);
+  border-color:rgba(226,232,244,.78);
+  box-shadow:0 0 22px rgba(202,214,234,.18),0 8px 22px rgba(0,0,0,.68),inset 0 1px 0 rgba(242,246,252,.14)}
+.origin-card.is-selected::before,.origin-card.is-selected::after{border-color:rgba(232,238,248,.82)}
+.oc-mark{position:absolute;top:7px;right:8px;width:6px;height:6px;transform:rotate(45deg);border:1px solid rgba(196,204,218,.32);background:transparent;transition:background .22s ease,border-color .22s ease,box-shadow .22s ease}
+.origin-card.is-selected .oc-mark{background:#9c2436;border-color:rgba(232,238,248,.78);box-shadow:0 0 8px rgba(156,36,54,.62)}
+.oc-sigil{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;
+  background:radial-gradient(circle,rgba(30,34,44,.9),rgba(10,11,15,.95));
+  border:1px solid rgba(196,204,218,.24);color:#b0b8c8;
+  transition:border-color .22s ease,color .22s ease,box-shadow .22s ease}
+.oc-sigil svg{width:22px;height:22px}
+.origin-card.is-selected .oc-sigil{color:#f0f4fa;border-color:rgba(226,232,244,.72);box-shadow:0 0 14px rgba(210,220,238,.24)}
+.oc-title{font-family:"Trajan Pro","Cinzel","Palatino Linotype",Georgia,serif;font-size:clamp(12px,1.45vw,13.5px);font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:#e6eaf2;transition:color .22s ease,text-shadow .22s ease}
+.origin-card.is-selected .oc-title{color:#ffffff;text-shadow:0 0 12px rgba(220,228,242,.38)}
+.oc-rule{width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(196,204,218,.42),transparent);transition:width .22s ease,background .22s ease}
+.origin-card.is-selected .oc-rule{width:62px;background:linear-gradient(90deg,transparent,rgba(232,238,248,.8),transparent)}
+.oc-desc{margin:0;font-size:clamp(10.5px,1.18vw,11.6px);line-height:1.42;color:#9aa2b0;transition:color .22s ease}
+.origin-card.is-selected .oc-desc{color:#cdd3de}
+
+/* 5. Azioni (Indietro / Inizia Avventura) */
+.creator-actions{margin-top:4px;gap:14px;flex-wrap:wrap;justify-content:center}
+#creator button#backTitle,#creator button#go{font:12.5px "Trajan Pro","Cinzel","Palatino Linotype",Georgia,serif;letter-spacing:.24em;text-transform:uppercase;padding:11px 24px;cursor:pointer;
+  transition:border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .18s ease,background .22s ease}
+#creator button#backTitle{background:linear-gradient(180deg,#151820,#08090d);border:1px solid rgba(196,204,218,.30);color:#c2cad6;
+  box-shadow:0 4px 14px rgba(0,0,0,.55)}
+#creator button#backTitle:hover,#creator button#backTitle:focus-visible{color:#f4f7fb;border-color:rgba(224,230,242,.66);box-shadow:0 0 16px rgba(206,216,236,.22);transform:translateY(-1px);outline:0}
+#creator button#go{position:relative;background:linear-gradient(180deg,#232833,#0d0f14);border:1px solid rgba(226,232,244,.64);color:#f4f7fb;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -2px 0 rgba(140,34,52,.42),0 6px 20px rgba(0,0,0,.62)}
+#creator button#go:hover,#creator button#go:focus-visible{background:linear-gradient(180deg,#2f3644,#141720);border-color:#ffffff;color:#ffffff;
+  box-shadow:0 0 22px rgba(214,224,242,.28),inset 0 -2px 0 rgba(168,42,62,.62);transform:translateY(-1px);outline:0}
+
+@media (max-width:780px){
+  .origin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #creator{justify-content:flex-start}
+}
+@media (max-width:480px){
+  .origin-grid{grid-template-columns:1fr;gap:8px}
+  .origin-card{padding:10px 12px}
+}
+@media (max-height:540px){
+  #creator{justify-content:flex-start;padding:10px 16px}
+  .creator-shell{gap:8px}
+  .creator-sub,.creator-sec-note{display:none}
+  .oc-sigil{width:28px;height:28px}
+  .oc-sigil svg{width:18px;height:18px}
+  .origin-card{padding:8px 10px;gap:4px}
+  .oc-desc{font-size:10px;line-height:1.3}
+}

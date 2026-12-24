@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="utf-8">
+  <script src="js/core/Manifest.js"></script>
+  <script src="js/core/Preload.js" data-mode="2d"></script>
+  <title>Vhargoth — Demo</title>
+  <meta name="viewport"
+    content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#05000f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Vhargoth">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/title.css">
+</head>
+
+<body>
+  <div id="wrap">
+    <canvas id="game" width="960" height="540"></canvas>
+    <div id="audioIntro" hidden role="button" tabindex="0" aria-label="Attiva la musica e inizia l'avventura">
+      <div class="ai-crest" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+      <div class="ai-brand">VHARGOTH</div>
+      <div class="ai-rule" aria-hidden="true"></div>
+      <p class="ai-msg">Clicca sullo schermo per attivare la musica e iniziare la tua avventura.</p>
+      <div class="ai-hints" aria-label="Comandi per iniziare">
+        <span class="ai-hint">CLICCA PER INIZIARE</span>
+        <span class="ai-sep" aria-hidden="true">·</span>
+        <span class="ai-hint">PREMI <b id="aiGpBtn">✕ / A</b> PER INIZIARE</span>
+      </div>
+      <p class="ai-note">Se la musica non dovesse avviarsi, ricarica la pagina e riprova.</p>
+      <span class="ai-rune" aria-hidden="true">◈</span>
+    </div>
+    <div id="title">
+      <canvas id="titleBg"></canvas>
+      <div class="crest" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+      <h1>VHARGOTH</h1>
+      <p class="sub">Cronache dell'Anima Spezzata</p>
+      <div class="menuBtns">
+        <button id="btnCont" hidden>Continua</button>
+        <button id="btnCreate">Crea Partita</button>
+        <button id="btnLoad" disabled>Carica Partita</button>
+        <button id="install" hidden>Installa app</button>
+      </div>
+    </div>
+    <div id="loader" hidden>
+      <h1>Carica Partita</h1>
+      <p class="lsub">Scegli il personaggio con cui riprendere il viaggio</p>
+      <div id="slots"></div>
+      <div class="row"><button id="backLoad">← Indietro</button></div>
+    </div>
+    <div id="creator" hidden>
+      <div class="creator-shell">
+        <header class="creator-head">
+          <div class="creator-crest" aria-hidden="true"><span></span><b>◈</b><span></span></div>
+          <h1>CREAZIONE DEL PERSONAGGIO</h1>
+          <p class="creator-sub">Dai un nome a chi si desta nell’ombra e ricorda il passato che ti precede</p>
+        </header>
+
+        <section class="creator-field" aria-label="Nome del personaggio">
+          <label class="creator-label" for="name">Nome del Viandante</label>
+          <div class="creator-input-wrap">
+            <span class="ci-orn ci-l" aria-hidden="true">◈</span>
+            <input id="name" type="text" maxlength="18" autocomplete="off" spellcheck="false"
+              placeholder="Inserisci il nome del tuo personaggio">
+            <span class="ci-orn ci-r" aria-hidden="true">◈</span>
+          </div>
+        </section>
+
+        <section class="creator-origins" aria-labelledby="originHeading">
+          <div class="creator-sec-head">
+            <span class="sec-line" aria-hidden="true"></span>
+            <h2 id="originHeading">Origine del Passato</h2>
+            <span class="sec-line" aria-hidden="true"></span>
+          </div>
+          <p class="creator-sec-note">Scelta narrativa · Non modifica statistiche, equipaggiamento o difficoltà</p>
+          <div id="originGrid" class="origin-grid" role="radiogroup" aria-labelledby="originHeading"></div>
+        </section>
+
+        <div class="row creator-actions">
+          <button id="backTitle" type="button">← Indietro</button>
+          <button id="go" type="button">Inizia Avventura</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="touch">
+    <div id="stick">
+      <div id="knob"></div>
+    </div>
+    <button class="b" id="bAtk" data-key="Space">⚔</button><button class="b" id="bBolt" data-key="KeyK">✦</button>
+    <button class="b" id="bNova" data-key="KeyQ">◎</button><button class="b" id="bHeal" data-key="KeyF"
+      hidden>🧪</button>
+    <button class="b" id="bDash" data-key="ShiftLeft">⇢</button><button class="b" id="bUse" data-key="KeyE">E</button>
+    <button class="b" id="bMap" data-key="KeyN">🗺</button><button class="b" id="bInv" data-key="KeyI">I</button>
+  </div>
+  <div id="ver"></div>
+  <div id="boot" role="status" aria-live="polite">
+    <div class="bar"><i></i></div><span>Caricamento risorse…</span>
+  </div>
+  <div id="loadGate">
+    <p>Caricamento delle risorse…</p>
+    <div class="bar"><i></i></div><span class="pct">0%</span><button id="loadSkip" type="button" hidden>Avvia
+      comunque</button>
+  </div>
+  <div id="rotate">Ruota il telefono in orizzontale ↻</div>
+  <div id="screenFade" aria-hidden="true"></div>
+  <script src="js/core/Version.js"></script>
+  <script src="js/core/Utils.js"></script>
+  <script src="js/core/TitleFX.js"></script>
+  <script src="js/core/TitleBG.js"></script>
+  <script src="js/core/Collide.js"></script>
+  <script src="js/core/Input.js"></script>
+  <script src="js/core/Touch.js"></script>
+  <script src="js/core/DeviceHelp.js"></script>
+  <script src="js/core/AudioFX.js"></script>
+  <script src="js/core/Canopy.js"></script>
+  <script src="js/core/EnvFX.js"></script>
+  <script src="js/core/Awaken.js"></script>
+  <script src="js/core/SanctuaryAwakenFX.js"></script>
+  <script src="js/data/crystals.js"></script>
+  <script src="js/data/lightmaps.js"></script>
+  <script src="js/core/PetalFX.js"></script>
+  <script src="js/core/GardenFX.js"></script>
+  <script src="js/core/AtmosphereFX.js"></script>
+  <script src="js/core/FogGateFX.js"></script>
+  <script src="js/core/PassageFX.js"></script>
+  <script src="js/core/Assets.js"></script>
+  <script src="js/core/Renderer2D.js"></script>
+  <script src="js/core/AsciiFX.js"></script>
+  <script src="js/core/GothicUI.js"></script>
+  <script src="js/systems/Soul.js"></script>
+  <script src="js/systems/Upgrades.js"></script>
+  <script src="js/systems/Save.js"></script>
+  <script src="js/systems/Checkpoints.js"></script>
+  <script src="js/systems/BossChallenge.js"></script>
+  <script src="js/data/origins.js"></script>
+  <script src="js/data/lore.js"></script>
+  <script src="js/data/world.js"></script>
+  <script src="js/data/palazzo.js"></script>
+  <script src="js/data/zoneLoader.js"></script>
+  <script src="js/data/zones.js"></script>
+  <script src="js/data/items.js"></script>
+  <script src="js/entities/Entity.js"></script>
+  <script src="js/entities/Projectile.js"></script>
+  <script src="js/entities/Player.js"></script>
+  <script src="js/entities/bosses/Boss.js"></script>
+  <script src="js/entities/bosses/Bosses.js"></script>
+  <script src="js/entities/bosses/ReginaRose.js"></script>
+  <script src="js/scenes/ArenaScene.js"></script>
+  <script src="js/scenes/CutsceneScene.js"></script>
+  <script src="js/scenes/SoulRiteScene.js"></script>
+  <script src="js/scenes/WorldScene.js"></script>
+  <script src="js/entities/Foes.js"></script>
+  <script src="js/data/roseSprites.js"></script>
+  <script src="js/entities/RoseFoes.js"></script>
+  <script src="js/scenes/MenuScenes.js"></script>
+  <script src="js/core/Editor.js"></script>
+  <script src="js/core/Game.js"></script>
+  <script src="js/core/Settings.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

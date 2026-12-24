@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "game",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "serve", ".", "-p", "3000", "--cors"],
+      "port": 3000,
+      "cwd": "D:\\vhargoth"
+    }
+  ]
+}
